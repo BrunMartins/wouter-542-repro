@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>wouter #542 reproduction</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1rem;line-height:1.5}code{background:#f2f2f2;padding:0 .25em}</style>
+</head>
+<body>
+  <h1>wouter #542 — <code>&lt;Link&gt;</code> doesn't work with hash location</h1>
+  <p>Reproduction for <a href="https://github.com/molefrog/wouter/issues/542">molefrog/wouter#542</a>.
+     Both apps are the reporter's CodeSandbox project (Create React App, React 18.2, wouter from <code>^3.7.1</code>, locked to 3.13.0), unchanged except where noted.</p>
+  <ul>
+    <li><a href="./broken/">broken/</a> — the reporter's code as-is. <code>&lt;Router hook={useHashLocation}&gt;</code> wraps only the routes, so the <code>&lt;Link&gt;</code>s outside it use the default browser location.</li>
+    <li><a href="./fixed/">fixed/</a> — same code, with the <code>&lt;Router&gt;</code> moved up to wrap <code>&lt;App /&gt;</code> (only <code>src/index.tsx</code> and <code>src/Routes.tsx</code> change).</li>
+  </ul>
+  <p>In each app, click “Projects” in each row. Source: <a href="https://github.com/BrunMartins/wouter-542-repro">github.com/BrunMartins/wouter-542-repro</a></p>
+</body>
+</html>
