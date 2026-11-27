@@ -54,8 +54,18 @@ which wouter reads as `/#/project/123` and the app shows 404 Not Found.
 
 ## Run locally
 
+Requires Node.js 18+ and npm. The scripts use POSIX shell syntax (Linux, macOS, WSL).
+
 ```bash
-cd broken   # or fixed
-npm ci
-npm start
+git clone https://github.com/BrunMartins/wouter-542-repro.git
+cd wouter-542-repro
+npm run setup            # runs `npm ci` in broken/ and fixed/
+npm run start:broken     # http://localhost:3000
+npm run start:fixed      # http://localhost:3001 (in a second terminal)
 ```
+
+Both start scripts set `FAST_REFRESH=false`. That only turns off hot reloading, which
+avoids a Create React App dev-server error and doesn't affect routing.
+
+Without the root scripts: `cd broken && npm ci && FAST_REFRESH=false npm start`
+(same for `fixed`, with `PORT=3001`).
