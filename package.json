@@ -3,6 +3,7 @@
   "private": true,
   "description": "Reproduction for molefrog/wouter#542. Each app has its own package.json; these scripts just save the cd.",
   "scripts": {
+    "postinstall": "npm run setup",
     "setup": "npm ci --prefix broken && npm ci --prefix fixed",
     "start:broken": "FAST_REFRESH=false npm start --prefix broken",
     "start:fixed": "FAST_REFRESH=false PORT=3001 npm start --prefix fixed"

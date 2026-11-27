@@ -59,7 +59,7 @@ Requires Node.js 18+ and npm. The scripts use POSIX shell syntax (Linux, macOS, 
 ```bash
 git clone https://github.com/BrunMartins/wouter-542-repro.git
 cd wouter-542-repro
-npm run setup            # runs `npm ci` in broken/ and fixed/
+npm install              # installs both apps (runs `npm ci` in broken/ and fixed/)
 npm run start:broken     # http://localhost:3000
 npm run start:fixed      # http://localhost:3001 (in a second terminal)
 ```
